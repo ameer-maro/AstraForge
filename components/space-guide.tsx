@@ -12,6 +12,6 @@ export function SpaceGuide() {
       <button onClick={next} className="min-h-11 font-mono text-label text-earth uppercase">Another fun fact ↗</button>
       <p className="text-xs text-regolith/50">A collection of curated facts. Tap to discover more.</p>
     </div>}
-    <button onClick={()=>{if(open)next();else setOpen(true);}} aria-expanded={open} aria-controls="space-fact" aria-label={open?'Show another space fact':'Open space fact assistant'} className="ml-auto flex min-h-12 items-center gap-2 rounded-[4px] bg-white px-4 font-mono text-label text-void uppercase shadow-lg transition-colors hover:bg-earth"><Sparkles size={18}/>Astra</button>
+    <button onClick={()=>{if(open)next();else setOpen(true);}} aria-expanded={open} aria-controls="space-fact" aria-label={open?'Show another space fact':'Open space fact assistant'} className="ml-auto flex size-12 items-center justify-center rounded-full bg-white font-mono text-label text-void uppercase shadow-lg transition-colors hover:bg-earth"><Sparkles size={22}/></button>
   </aside>;
 }

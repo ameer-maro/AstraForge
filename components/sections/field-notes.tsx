@@ -21,53 +21,17 @@ export function FieldNotes() {
   const barRef = useRef<HTMLSpanElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
-    let lastP = -1;
-    return onFrame(() => {
-      const root = rootRef.current;
-      const track = trackRef.current;
-      if (!root || !track) return;
-      const {p, rect, vh} = pinProgress(root);
-      if (rect.bottom < 0 || rect.top > vh) return;
-      if (Math.abs(p - lastP) < 0.00005) return;
-      lastP = p;
-
-      const vw = window.innerWidth;
-      const k = range(p, 0.04, 0.96);
-      // offsetLeft is the untransformed layout position, so this is stable
-      // while the track itself is being translated.
-      const travel = Math.max(0, track.offsetLeft + track.scrollWidth - vw * 0.94);
-      track.style.transform = `translate3d(${-k * travel}px, 0, 0)`;
-
-      let nearest = 0;
-      let best = Infinity;
-      cardRefs.current.forEach((card, i) => {
-        const r = card.getBoundingClientRect();
-        const off = (r.left + r.width / 2 - vw * 0.62) / vw; // focus line right of centre
-        const a = clamp(Math.abs(off) * 1.6);
-        card.style.opacity = String(1 - a * 0.55);
-        card.style.transform = `scale(${1 - a * 0.07})`;
-        imgRefs.current[i].style.transform = `translate3d(${off * -60}px, 0, 0) scale(1.15)`;
-        if (Math.abs(off) < best) {
-          best = Math.abs(off);
-          nearest = i;
-        }
-      });
-      barRef.current!.style.transform = `scaleX(${k})`;
-      countRef.current!.textContent = `0${nearest + 1}`;
-    });
-  }, []);
 
   return (
-    <section ref={rootRef} id="log" aria-labelledby="log-title" className="relative bg-void" style={{height: `${SECTION_VH}svh`}}>
-      <div className="sticky top-0 flex h-screen-s flex-col justify-center overflow-hidden pt-16 md:flex-row md:items-center md:pt-0">
-        <div className="relative z-10 shrink-0 px-4 sm:px-6 md:w-[32vw] md:pl-[6vw] md:pr-10">
+    <section ref={rootRef} id="log" aria-labelledby="log-title" className="relative bg-void" >
+      <div className="flex flex-col py-24">
+        <div className="relative z-10 shrink-0 px-4 sm:px-6 md:max-w-3xl md:pl-[6vw] md:pr-10">
           <p className="font-mono text-label text-earth uppercase">{intro.eyebrow}</p>
           <h2 id="log-title" className="mt-4 font-display text-display text-white">
             {intro.heading}
           </h2>
-          <p className="mt-5 max-w-[26rem] text-body text-regolith/70 max-md:hidden">{intro.body}</p>
-          <div className="mt-8 flex items-center gap-4 font-mono text-label text-regolith/60 uppercase max-md:hidden" aria-hidden="true">
+          <p className="mt-5 max-w-[26rem] text-body text-regolith/70 ">{intro.body}</p>
+          <div className="mt-8 flex items-center gap-4 font-mono text-label text-regolith/60 uppercase " aria-hidden="true">
             <span>
               <span ref={countRef} className="text-white">
                 01
@@ -80,14 +44,14 @@ export function FieldNotes() {
           </div>
         </div>
 
-        <ol ref={trackRef} className="mt-8 flex gap-5 pl-4 will-change-transform sm:pl-6 md:mt-0 md:gap-7 md:pl-0">
+        <ol ref={trackRef} className="mt-12 grid gap-8 px-4 sm:px-6 sm:grid-cols-2 xl:grid-cols-4 md:px-[6vw]">
           {log.map((entry, i) => (
             <li
               key={entry.title}
               ref={(el) => {
                 if (el) cardRefs.current[i] = el;
               }}
-              className="w-[70vw] shrink-0 origin-bottom sm:w-[44vw] md:w-[clamp(16rem,24vw,23rem)]"
+              className="min-w-0"
             >
               <figure>
                 <div className="relative aspect-[3/4] overflow-hidden rounded-[6px] bg-void-2">

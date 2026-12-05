@@ -1,5 +1,6 @@
 'use client';
 import {useEffect, useState, type FormEvent} from 'react';
+import {SpaceAvatar} from '@/components/space-avatar';
 import {authClient} from '@/lib/auth/client';
 import {useReveals} from '@/hooks/use-reveals';
 import {scrollToHash} from '@/lib/scroll';
@@ -38,6 +39,7 @@ export function Explorer() {
     <div className="relative grid gap-12 border-t border-white/10 pt-20 md:grid-cols-2 md:gap-16 md:pt-28">
       <div data-reveal><p className="font-mono text-label text-earth uppercase">Explorer access</p><h2 id="explorer-title" className="mt-4 font-display text-display text-white">Stay curious.</h2><p className="mt-5 max-w-[28rem] text-body text-regolith/70">A universe of discovery is open to everyone. Sign in to your explorer account, or continue as a guest.</p><p className="mt-10 font-mono text-label text-regolith/50 uppercase">From our Solar System to the cosmic web</p></div>
       <div data-reveal>
+        <SpaceAvatar/>
         {isPending ? <p role="status">Checking explorer session…</p> : session?.user ? <div className="space-y-6"><h3 className="font-display text-white">Welcome, {session.user.name}.</h3><p className="text-regolith/70">You’re signed in. Keep following your curiosity.</p><button disabled={busy} onClick={async()=>{setBusy(true);try{const result=await authClient.signOut();setMessage(result.error?.message || 'Signed out. You can keep exploring.');}catch{setMessage('Could not sign out. Please try again.');}finally{setBusy(false);}}} className="min-h-11 font-mono text-label text-earth uppercase">Sign out</button></div> : <>
           <div className="mb-6 flex gap-6 font-mono text-label uppercase">{(['in','up'] as const).map(m=><button key={m} onClick={()=>{setMode(m);setMessage('');}} aria-pressed={mode===m} className={`min-h-11 ${mode===m?'text-earth':'text-regolith/60'}`}>{m==='in'?'Sign in':'Create account'}</button>)}</div>
           {guest && <p className="mb-4 text-body text-earth">Exploring as a guest</p>}
