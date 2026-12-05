@@ -8,7 +8,7 @@ const field = 'w-full rounded-[4px] bg-white/[0.04] px-4 py-3.5 text-[1rem] text
 export function Explorer({onGuest}: {onGuest?: () => void}) {
   const {data: session, isPending, error: sessionError} = authClient.useSession();
   const [guest, setGuest] = useState(false);
-  const [mode, setMode] = useState<'in'|'up'|'reset'>('in');
+  const [mode, setMode] = useState<'in'|'up'>('in');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   useEffect(() => {try {setGuest(localStorage.getItem('astraforge-guest') === 'true');} catch {}}, []);
@@ -19,11 +19,8 @@ export function Explorer({onGuest}: {onGuest?: () => void}) {
     try {
       const result = mode === 'up'
         ? await authClient.signUp.email({name: String(data.get('name')), email, password})
-        : mode === 'reset'
-        ? await authClient.requestPasswordReset({email, redirectTo: `${window.location.origin}/auth/reset-password`})
         : await authClient.signIn.email({email, password});
       if (result.error) setMessage(result.error.message || 'Unable to sign in. Please try again.');
-      else if(mode === 'reset') setMessage('If an account exists for that email, a reset link will arrive shortly.');
       else {setGuest(false); try {localStorage.removeItem('astraforge-guest');} catch {} setMessage('Welcome, explorer.');}
     } catch (error) {
       const detail = error as {code?: string; message?: string; status?: number; statusCode?: number};
@@ -44,10 +41,10 @@ export function Explorer({onGuest}: {onGuest?: () => void}) {
           <form onSubmit={submit} className="space-y-3" aria-describedby="explorer-status">
             {mode==='up' && <label className="block"><span className="mb-1.5 block font-mono text-label uppercase">Name</span><input name="name" required autoComplete="name" className={field}/></label>}
             <label className="block"><span className="mb-1.5 block font-mono text-label uppercase">Email</span><input name="email" type="email" required autoComplete="email" placeholder="you@earth.com" className={field}/></label>
-            {mode!=='reset' && <label className="block"><span className="mb-1.5 block font-mono text-label uppercase">Password</span><input name="password" type="password" required minLength={8} maxLength={128} autoComplete={mode==='up'?'new-password':'current-password'} className={field}/></label>}
-            <button disabled={busy} className="mt-2 w-full rounded-[4px] bg-white px-5 py-4 font-mono text-label text-void uppercase transition-colors hover:bg-earth disabled:opacity-50">{busy?'Please wait…':mode==='up'?'Create account':mode==='reset'?'Send reset link':'Sign in'}</button>
+            <label className="block"><span className="mb-1.5 block font-mono text-label uppercase">Password</span><input name="password" type="password" required minLength={8} maxLength={128} autoComplete={mode==='up'?'new-password':'current-password'} className={field}/></label>
+            <button disabled={busy} className="mt-2 w-full rounded-[4px] bg-white px-5 py-4 font-mono text-label text-void uppercase transition-colors hover:bg-earth disabled:opacity-50">{busy?'Please wait…':mode==='up'?'Create account':'Sign in'}</button>
           </form>
-          <div className="mt-4 flex flex-wrap justify-between gap-3 font-mono text-label uppercase"><button disabled={busy} onClick={enterGuest} className="min-h-11 text-earth">Continue as guest →</button><button onClick={()=>{setMode('reset');setMessage('');}} className="min-h-11 text-regolith/60">Forgot password?</button></div>
+          <div className="mt-4 flex flex-wrap justify-between gap-3 font-mono text-label uppercase"><button disabled={busy} onClick={enterGuest} className="min-h-11 text-earth">Continue as guest →</button></div>
         </>}
         <p id="explorer-status" role="status" className="mt-4 min-h-6 text-[0.8125rem] text-regolith/70">{message || (sessionError ? 'Session unavailable. You can continue as a guest or try signing in.' : '')}</p>
       </div>
