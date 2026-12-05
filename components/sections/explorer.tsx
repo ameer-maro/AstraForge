@@ -20,12 +20,13 @@ export function Explorer({onGuest}: {onGuest?: () => void}) {
       const result = mode === 'up'
         ? await authClient.signUp.email({name: String(data.get('name')), email, password})
         : await authClient.signIn.email({email, password});
-      if (result.error) setMessage(result.error.message || 'Unable to sign in. Please try again.');
+      if (result.error) {
+        const detail = result.error as {message?: string; code?: string; status?: number};
+        setMessage(authErrorMessage(detail));
+      }
       else {setGuest(false); try {localStorage.removeItem('astraforge-guest');} catch {} setMessage('Welcome, explorer.');}
     } catch (error) {
-      const detail = error as {code?: string; message?: string; status?: number; statusCode?: number};
-      if (detail.code === 'INVALID_EMAIL_OR_PASSWORD' || detail.status === 401 || detail.statusCode === 401 || /invalid.*(password|credentials)/i.test(detail.message || '')) setMessage('Invalid email or password. Please try again.');
-      else setMessage('Unable to complete your request. Please check your connection and try again.');
+      setMessage(authErrorMessage(error));
     } finally {setBusy(false);}
   }
   const enterGuest = () => {setGuest(true); try {localStorage.setItem('astraforge-guest','true');} catch {} setMessage('Guest mode is ready. All exploration is open to you.'); onGuest?.(); scrollToHash('#solar-system');};
@@ -50,4 +51,16 @@ export function Explorer({onGuest}: {onGuest?: () => void}) {
       </div>
     </div>
   </section>;
+}
+
+function authErrorMessage(error: unknown) {
+  const detail = error as {code?: string; message?: string; status?: number; statusCode?: number};
+  const code = detail?.code || '';
+  const message = detail?.message || '';
+  if (code === 'INVALID_EMAIL_OR_PASSWORD' || detail?.status === 401 || detail?.statusCode === 401 || /invalid.*(password|credentials)/i.test(message)) return 'That email and password did not match. Check them or create an account.';
+  if (code === 'INVALID_ORIGIN' || /invalid origin/i.test(message)) return 'Sign-in is blocked by the authentication site settings. Please contact the site owner.';
+  if (/already exists|already registered|user.*exists/i.test(message) || code === 'USER_ALREADY_EXISTS') return 'An account already uses this email. Choose Sign in instead.';
+  if (/password/i.test(message) && /short|length|weak/i.test(message)) return 'Choose a stronger password with at least 8 characters.';
+  if (/email/i.test(message) && /invalid/i.test(message)) return 'Enter a valid email address.';
+  return message ? `Authentication error: ${message}` : 'Could not reach the sign-in service. Check your connection and try again.';
 }
