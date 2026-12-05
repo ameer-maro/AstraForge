@@ -36,8 +36,8 @@ export function Header() {
               {item.label}
             </a>
           ))}
-          <a href="#reserve" onClick={(e) => go(e)} className="rounded-[4px] bg-white px-4 py-2.5 font-mono text-label text-void uppercase transition-colors hover:bg-earth">
-            Reserve a seat
+          <a href="#explorer" onClick={(e) => go(e)} className="rounded-[4px] bg-white px-4 py-2.5 font-mono text-label text-void uppercase transition-colors hover:bg-earth">
+            Sign in / Guest
           </a>
         </nav>
         <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="-mr-3 flex min-h-11 items-center px-3 font-mono text-label uppercase md:hidden">
@@ -51,6 +51,7 @@ export function Header() {
             {item.label}
           </a>
         ))}
+        <a href="#explorer" onClick={(e) => go(e, () => setOpen(false))} className="min-h-11 font-mono text-label text-earth uppercase">Sign in / Guest →</a>
       </div>
     </header>
   );

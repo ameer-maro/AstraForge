@@ -207,7 +207,7 @@ export function Earthrise() {
           <div className="brackets absolute inset-0 text-regolith/40" />
           <div className="absolute top-16 left-3 space-y-1 md:top-20 md:left-4">
             <p ref={clockRef}>T+ 00:00:00</p>
-            <p className="text-regolith/50">Mission clock</p>
+            <p className="text-regolith/50">Observation clock</p>
           </div>
           <div className="absolute top-16 right-3 space-y-1 text-right md:top-20 md:right-4">
             <p>
