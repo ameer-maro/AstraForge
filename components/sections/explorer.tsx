@@ -11,6 +11,8 @@ export function Explorer({onGuest}: {onGuest?: () => void}) {
   const [mode, setMode] = useState<'in'|'up'>('in');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [editingAvatar, setEditingAvatar] = useState(false);
   useEffect(() => {try {setGuest(localStorage.getItem('astraforge-guest') === 'true');} catch {}}, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setMessage('');
@@ -36,7 +38,7 @@ export function Explorer({onGuest}: {onGuest?: () => void}) {
       <div><h2 id="explorer-title" className="font-display text-2xl text-white">Stay curious.</h2><p className="mt-3 text-body text-regolith/70">Sign in to your explorer account, or choose an avatar and explore as a guest.</p></div>
       <div>
         <SpaceAvatar/>
-        {isPending ? <p role="status">Checking explorer session…</p> : session?.user ? <div className="space-y-6"><h3 className="font-display text-white">Welcome, {session.user.name}.</h3><p className="text-regolith/70">You’re signed in. Keep following your curiosity.</p><button disabled={busy} onClick={async()=>{setBusy(true);try{const result=await authClient.signOut();setMessage(result.error?.message || 'Signed out. You can keep exploring.');}catch{setMessage('Could not sign out. Please try again.');}finally{setBusy(false);}}} className="min-h-11 font-mono text-label text-earth uppercase">Sign out</button></div> : <>
+        {isPending ? <p role="status">Checking explorer session…</p> : session?.user ? <div className="space-y-4"><button type="button" aria-expanded={accountMenuOpen} onClick={()=>setAccountMenuOpen(value=>!value)} className="rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-earth"><SpaceAvatar compact name={session.user.name}/></button>{accountMenuOpen && <div className="flex gap-4 border-t border-white/10 pt-4"><button type="button" onClick={()=>setEditingAvatar(value=>!value)} className="min-h-11 font-mono text-label text-earth uppercase">Edit avatar</button><button disabled={busy} onClick={async()=>{setBusy(true);try{const result=await authClient.signOut();setMessage(result.error?.message || 'Signed out. You can keep exploring.');}catch{setMessage('Could not sign out. Please try again.');}finally{setBusy(false);}}} className="min-h-11 font-mono text-label text-earth uppercase">Sign out</button></div>}{editingAvatar && <SpaceAvatar/>}</div> : <>
           <div className="mb-6 flex gap-6 font-mono text-label uppercase">{(['in','up'] as const).map(m=><button key={m} onClick={()=>{setMode(m);setMessage('');}} aria-pressed={mode===m} className={`min-h-11 ${mode===m?'text-earth':'text-regolith/60'}`}>{m==='in'?'Sign in':'Create account'}</button>)}</div>
           {guest && <p className="mb-4 text-body text-earth">Exploring as a guest</p>}
           <form onSubmit={submit} className="space-y-3" aria-describedby="explorer-status">
