@@ -2,10 +2,10 @@
 
 A cinematic story of space exploration. The original Earthrise layers, typefaces, palette, narrative reel, and card treatments remain, with exploration replacing the lunar travel concept.
 
-- **Earthrise & field notes:** layered lunar imagery and scroll-driven observation stories.
+- **Earthrise & field notes:** layered lunar imagery and clickable observation stories with full reading panels.
 - **Solar System:** eight selectable planet models, animated orbits, pause control, and scientific details. The diagram is illustrative, not to scale.
-- **Universe & Milky Way:** stars, our galaxy, and the wider universe with a scroll-driven depth effect and interactive narrative cards.
-- **Explorer access:** Neon Auth email/password sign-up, sign-in, sign-out, session restoration, password reset, and persistent guest mode. Exploration is public; guests do not create an authenticated account.
+- **Universe & Milky Way:** organized NASA image cards for stars, our galaxy, and the wider universe, with detailed reading panels.
+- **Explorer access:** opened only from the top Sign in / Guest button, with avatar selection and Neon Auth email/password sign-up, sign-in, sign-out, session restoration, password reset, and persistent guest mode. Exploration is public; guests do not create an authenticated account.
 - **Astra guide:** the corner assistant cycles through curated space facts on tap. It does not call a generative AI service.
 
 ## Development

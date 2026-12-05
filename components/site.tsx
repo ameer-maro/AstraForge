@@ -1,6 +1,7 @@
 'use client';
 
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
+import {ExploreDialog} from '@/components/explore-dialog';
 import {Footer, Header} from '@/components/sections/chrome';
 import {Earthrise} from '@/components/sections/earthrise';
 import {FieldNotes} from '@/components/sections/field-notes';
@@ -12,6 +13,13 @@ import {useReducedMotion} from '@/hooks/use-reduced-motion';
 import {startScroll} from '@/lib/scroll';
 
 export function Site() {
+  const [signInOpen,setSignInOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setSignInOpen(true);
+    window.addEventListener('astraforge:sign-in',open);
+    if (window.location.hash === '#explorer') {setSignInOpen(true);history.replaceState(null,'',window.location.pathname);}
+    return () => window.removeEventListener('astraforge:sign-in',open);
+  }, []);
   const reduced = useReducedMotion();
 
   // The pinned stages depend on scroll position; always start at the top.
@@ -29,10 +37,10 @@ export function Site() {
         <FieldNotes />
         <SolarSystem />
         <Universe />
-        <Explorer />
       </main>
       <Footer />
       <SpaceGuide />
+      {signInOpen && <ExploreDialog title="Explorer access" close={()=>setSignInOpen(false)}><Explorer onGuest={()=>setSignInOpen(false)}/></ExploreDialog>}
     </>
   );
 }

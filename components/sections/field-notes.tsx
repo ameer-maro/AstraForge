@@ -1,88 +1,14 @@
 'use client';
-
-import {useEffect, useRef} from 'react';
-import {intro, log} from '@/lib/content';
-import {clamp, pinProgress, range} from '@/lib/math';
-import {onFrame} from '@/lib/scroll';
-
-/**
- * Exploration, as a reel of stills. The section pins and the reel slides
- * sideways with the scroll; the frame nearest the middle is in focus, the
- * rest dim back, and each picture drifts against its frame.
- */
-
-const SECTION_VH = 340;
-
-export function FieldNotes() {
-  const rootRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLOListElement>(null);
-  const cardRefs = useRef<HTMLLIElement[]>([]);
-  const imgRefs = useRef<HTMLImageElement[]>([]);
-  const barRef = useRef<HTMLSpanElement>(null);
-  const countRef = useRef<HTMLSpanElement>(null);
-
-
-  return (
-    <section ref={rootRef} id="log" aria-labelledby="log-title" className="relative bg-void" >
-      <div className="flex flex-col py-24">
-        <div className="relative z-10 shrink-0 px-4 sm:px-6 md:max-w-3xl md:pl-[6vw] md:pr-10">
-          <p className="font-mono text-label text-earth uppercase">{intro.eyebrow}</p>
-          <h2 id="log-title" className="mt-4 font-display text-display text-white">
-            {intro.heading}
-          </h2>
-          <p className="mt-5 max-w-[26rem] text-body text-regolith/70 ">{intro.body}</p>
-          <div className="mt-8 flex items-center gap-4 font-mono text-label text-regolith/60 uppercase " aria-hidden="true">
-            <span>
-              <span ref={countRef} className="text-white">
-                01
-              </span>{' '}
-              / 0{log.length}
-            </span>
-            <span className="relative h-px w-32 bg-white/15">
-              <span ref={barRef} className="absolute inset-0 origin-left bg-earth" style={{transform: 'scaleX(0)'}} />
-            </span>
-          </div>
-        </div>
-
-        <ol ref={trackRef} className="mt-12 grid gap-8 px-4 sm:px-6 sm:grid-cols-2 xl:grid-cols-4 md:px-[6vw]">
-          {log.map((entry, i) => (
-            <li
-              key={entry.title}
-              ref={(el) => {
-                if (el) cardRefs.current[i] = el;
-              }}
-              className="min-w-0"
-            >
-              <figure>
-                <div className="relative aspect-[3/4] overflow-hidden rounded-[6px] bg-void-2">
-                  <img
-                    ref={(el) => {
-                      if (el) imgRefs.current[i] = el;
-                    }}
-                    src={entry.image}
-                    alt={`${entry.title}: ${entry.body}`}
-                    width={840}
-                    height={1120}
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-cover will-change-transform"
-                  />
-                  <span className="absolute top-3 left-3 rounded-[3px] bg-void/70 px-2 py-1 font-mono text-[0.625rem] tracking-[0.14em] text-white uppercase backdrop-blur">
-                    {entry.tag}
-                  </span>
-                </div>
-                <figcaption className="mt-4 flex gap-4">
-                  <span className="font-mono text-label text-earth">0{i + 1}</span>
-                  <span>
-                    <span className="block font-display text-[0.9375rem] tracking-[0.08em] text-white uppercase">{entry.title}</span>
-                    <span className="mt-1.5 block text-[0.875rem] leading-relaxed text-regolith/65">{entry.body}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
+import {useState} from 'react';
+import {intro,log} from '@/lib/content';
+import {noteDetails} from '@/lib/exploration';
+import {StoryPanel} from '@/components/story-panel';
+export function FieldNotes(){
+ const [selected,setSelected]=useState<number|null>(null);
+ const detail=selected===null?null:noteDetails[selected];
+ return <section id="log" aria-labelledby="log-title" className="bg-void px-4 py-24 sm:px-6 md:px-[6vw]">
+  <p className="font-mono text-label text-earth uppercase">{intro.eyebrow}</p><h2 id="log-title" className="mt-4 max-w-3xl font-display text-display text-white">{intro.heading}</h2><p className="mt-5 max-w-2xl text-body text-regolith/70">{intro.body}</p>
+  <ol className="mt-12 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">{log.map((entry,i)=><li key={entry.title}><button type="button" onClick={()=>setSelected(i)} aria-haspopup="dialog" aria-label={`Read ${entry.title}`} className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-white/10 bg-void-2 text-left transition-colors hover:border-earth/50"><div className="relative aspect-[4/5] w-full overflow-hidden"><img src={entry.image} alt={entry.title} width={840} height={1120} loading="lazy" className="size-full object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"/><span className="absolute left-3 top-3 rounded bg-void/80 px-3 py-2 font-mono text-label uppercase">{entry.tag}</span></div><div className="flex flex-1 flex-col p-5"><span className="font-mono text-label text-earth">0{i+1}</span><h3 className="mt-3 font-display text-sm text-white">{entry.title}</h3><p className="mt-3 flex-1 text-sm leading-relaxed text-regolith/65">{entry.body}</p><span className="mt-6 font-mono text-label text-earth uppercase">Read field note ↗</span></div></button></li>)}</ol>
+  {detail&&selected!==null&&<StoryPanel title={detail.heading} image={log[selected].image} alt={log[selected].title} credit="Illustrative concept imagery · AstraForge" paragraphs={detail.paragraphs} facts={detail.facts} source={detail.source} close={()=>setSelected(null)}/>}
+ </section>;
 }
