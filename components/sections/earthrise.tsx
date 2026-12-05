@@ -215,7 +215,17 @@ export function Earthrise() {
             </p>
             <p className="text-regolith/50">Above horizon</p>
           </div>
-          <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4">{hero.site}</div>
+          <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4">
+            {/* Phones stack the site name over its coordinates so they clear the scroll hint. */}
+            <span className="sm:hidden">
+              {hero.site.split(' · ').map((part) => (
+                <span key={part} className="block leading-relaxed">
+                  {part}
+                </span>
+              ))}
+            </span>
+            <span className="max-sm:hidden">{hero.site}</span>
+          </div>
           <div className="absolute right-3 bottom-3 flex items-center gap-2 md:right-4 md:bottom-4">
             Scroll <span className="inline-block animate-bounce motion-reduce:animate-none">↓</span>
           </div>

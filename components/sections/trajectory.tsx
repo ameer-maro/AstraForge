@@ -84,7 +84,7 @@ export function Trajectory() {
               {trajectory.heading}
             </h2>
           </div>
-          <p className="font-mono text-label text-regolith/60 uppercase" aria-live="off">
+          <p className="font-mono text-label text-regolith/60 uppercase md:shrink-0 md:whitespace-nowrap" aria-live="off">
             Distance flown <span ref={kmRef} className="text-white tabular-nums">0</span> km
           </p>
         </div>

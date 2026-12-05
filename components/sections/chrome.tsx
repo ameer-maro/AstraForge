@@ -46,7 +46,7 @@ export function Header() {
       </div>
       <div id="menu" inert={!open} className={`fixed inset-0 -z-10 flex flex-col justify-center gap-6 bg-void/95 px-6 backdrop-blur-xl transition-opacity md:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}>
         {nav.map((item, i) => (
-          <a key={item.href} href={item.href} onClick={(e) => go(e, () => setOpen(false))} className="flex min-h-11 items-baseline gap-4 font-display text-[1.75rem] tracking-[0.14em] uppercase">
+          <a key={item.href} href={item.href} onClick={(e) => go(e, () => setOpen(false))} className="flex min-h-11 items-baseline gap-4 font-display text-[clamp(1.25rem,6.4vw,1.75rem)] tracking-[0.14em] uppercase">
             <span className="font-mono text-label text-earth">0{i + 1}</span>
             {item.label}
           </a>

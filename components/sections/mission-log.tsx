@@ -60,8 +60,9 @@ export function MissionLog() {
 
   return (
     <section ref={rootRef} id="log" aria-labelledby="log-title" className="relative bg-void" style={{height: `${SECTION_VH}svh`}}>
-      <div className="sticky top-0 flex h-screen-s flex-col justify-center overflow-hidden pt-16 md:flex-row md:items-center md:pt-0">
-        <div className="relative z-10 shrink-0 px-4 sm:px-6 md:w-[32vw] md:pl-[6vw] md:pr-10">
+      <div className="sticky top-0 flex h-screen-s flex-col justify-center overflow-hidden pt-16 md:flex-row md:items-center md:justify-start md:pt-0">
+        {/* On wide screens the reel slides behind this panel, so it carries the page colour and fades out over its right padding. */}
+        <div className="relative z-10 shrink-0 px-4 sm:px-6 md:flex md:w-[32vw] md:flex-col md:justify-center md:self-stretch md:bg-[linear-gradient(to_right,var(--color-void)_calc(100%-2.5rem),transparent)] md:pl-[6vw] md:pr-10">
           <p className="font-mono text-label text-earth uppercase">{intro.eyebrow}</p>
           <h2 id="log-title" className="mt-4 font-display text-display text-white">
             {intro.heading}

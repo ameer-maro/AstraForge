@@ -27,6 +27,11 @@ const description =
   'Astraforge is a concept for lunar expeditions: six to twenty-eight days, one view nobody forgets — the Earth rising over the Moon.'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : 'http://localhost:3000',
+  ),
   title,
   description,
   generator: 'v0.app',
