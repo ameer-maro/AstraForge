@@ -24,7 +24,7 @@ const plexMono = IBM_Plex_Mono({
 
 const title = 'Astraforge — Watch the Earth rise'
 const description =
-  'Astraforge is a concept for lunar expeditions: six to twenty-eight days, one view nobody forgets — the Earth rising over the Moon.'
+  'Explore the Solar System, discover the Milky Way, and uncover the stories written in the stars.'
 
 export const metadata: Metadata = {
   title,
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
   applicationName: 'Astraforge',
   openGraph: {
     title,
-    description: 'A concept for lunar expeditions.',
+    description: 'A story of space exploration.',
     type: 'website',
     images: ['/media/og.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
     title,
-    description: 'A concept for lunar expeditions.',
+    description: 'A story of space exploration.',
     images: ['/media/og.jpg'],
   },
   icons: {

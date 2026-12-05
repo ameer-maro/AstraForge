@@ -173,3 +173,7 @@ html.lenis body {
     transform: translate3d(0, 12px, 0);
   }
 }
+
+@media (min-width: 768px) {
+  .universe-stage { min-height: 300svh; }
+}

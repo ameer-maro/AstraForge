@@ -3,10 +3,11 @@
 import {useEffect} from 'react';
 import {Footer, Header} from '@/components/sections/chrome';
 import {Earthrise} from '@/components/sections/earthrise';
-import {MissionLog} from '@/components/sections/mission-log';
-import {Missions} from '@/components/sections/missions';
-import {Reserve} from '@/components/sections/reserve';
-import {Trajectory} from '@/components/sections/trajectory';
+import {FieldNotes} from '@/components/sections/field-notes';
+import {Universe} from '@/components/sections/universe';
+import {Explorer} from '@/components/sections/explorer';
+import {SpaceGuide} from '@/components/space-guide';
+import {SolarSystem} from '@/components/sections/solar-system';
 import {useReducedMotion} from '@/hooks/use-reduced-motion';
 import {startScroll} from '@/lib/scroll';
 
@@ -25,12 +26,13 @@ export function Site() {
       <Header />
       <main>
         <Earthrise />
-        <MissionLog />
-        <Trajectory />
-        <Missions />
-        <Reserve />
+        <FieldNotes />
+        <SolarSystem />
+        <Universe />
+        <Explorer />
       </main>
       <Footer />
+      <SpaceGuide />
     </>
   );
 }

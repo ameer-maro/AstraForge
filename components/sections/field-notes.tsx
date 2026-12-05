@@ -6,14 +6,14 @@ import {clamp, pinProgress, range} from '@/lib/math';
 import {onFrame} from '@/lib/scroll';
 
 /**
- * The mission, as a reel of stills. The section pins and the reel slides
+ * Exploration, as a reel of stills. The section pins and the reel slides
  * sideways with the scroll; the frame nearest the middle is in focus, the
  * rest dim back, and each picture drifts against its frame.
  */
 
 const SECTION_VH = 340;
 
-export function MissionLog() {
+export function FieldNotes() {
   const rootRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLOListElement>(null);
   const cardRefs = useRef<HTMLLIElement[]>([]);
