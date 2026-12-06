@@ -5,10 +5,10 @@ export const nav = [
   {label: 'Solar System', href: '#solar-system'},
   {label: 'Our Planet', href: '#our-planet'},
   {label: 'Universe', href: '#universe'},
-  {label: 'Create a Planet', href: '#customize-planet'},
+  {label: 'Create a Planet', href: '/customize-planet'},
   {label: 'Explorer', href: '#explorer'},
 ];
-export const hero = {title: 'EARTHRISE', kicker: 'A story of space exploration', site: 'Mare Tranquillitatis · 0.67°N 23.47°E'};
+export const hero = {title: 'ASTRAFORGE', kicker: 'A story of space exploration', site: 'Mare Tranquillitatis · 0.67°N 23.47°E'};
 export const intro = {eyebrow: 'Field notes', heading: 'Every discovery begins with looking up.', body: 'A blue world in the darkness. Ancient dust beneath the light. Follow the clues that reveal our place in the cosmos, frame by frame.'};
 export const log = [
   {tag: 'Observe', title: 'A wider perspective', body: 'Above the atmosphere, a clear view reveals the curve of our blue world.', image: '/media/cards/m1-launch.webp'},

@@ -172,7 +172,7 @@ export function Earthrise() {
 
         {/* Title sits between the plains and the crater. */}
         <div ref={titleRef} className="pointer-events-none absolute inset-x-0 top-[26%] text-center md:top-[30%]" style={{opacity: 0}}>
-          <h1 className="font-display text-hero text-white [text-shadow:0_4px_40px_rgb(0_0_0/0.5)]" style={{marginRight: '-0.24em'}}>
+          <h1 className="font-display text-[clamp(1.45rem,5.4vw,5.5rem)] text-white [text-shadow:0_4px_40px_rgb(0_0_0/0.5)]" style={{marginRight: '-0.24em'}}>
             {hero.title}
           </h1>
           <p className="mt-4 font-mono text-label text-regolith/80 uppercase">{hero.kicker}</p>
@@ -191,7 +191,7 @@ export function Earthrise() {
           }}
         >
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center">
-            <p className="font-display text-hero text-white [text-shadow:0_4px_40px_rgb(0_0_0/0.5)]">{hero.title}</p>
+            <p className="font-display text-[clamp(1.45rem,5.4vw,5.5rem)] tracking-[0.12em] text-white [text-shadow:0_4px_40px_rgb(0_0_0/0.5)]">{hero.title}</p>
             <p className="mt-4 font-mono text-label text-regolith/80 uppercase">Scroll to explore</p>
             <span aria-hidden="true" className="mt-6 inline-block animate-bounce text-regolith/70 motion-reduce:animate-none">
               ↓
