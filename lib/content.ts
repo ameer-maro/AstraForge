@@ -3,7 +3,9 @@ export const brand = {name: 'Astraforge', wordmark: 'ASTRAFORGE'};
 export const nav = [
   {label: 'Field notes', href: '#log'},
   {label: 'Solar System', href: '#solar-system'},
+  {label: 'Our Planet', href: '#our-planet'},
   {label: 'Universe', href: '#universe'},
+  {label: 'Create a Planet', href: '#customize-planet'},
   {label: 'Explorer', href: '#explorer'},
 ];
 export const hero = {title: 'EARTHRISE', kicker: 'A story of space exploration', site: 'Mare Tranquillitatis · 0.67°N 23.47°E'};

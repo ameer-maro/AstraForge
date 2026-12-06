@@ -191,10 +191,8 @@ export function Earthrise() {
           }}
         >
           <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center">
-            <p className="font-mono text-label text-regolith/80 uppercase">{hero.kicker}</p>
-            <p className="mt-3 font-display text-[0.8125rem] tracking-[0.5em] text-white/90 uppercase" style={{marginRight: '-0.5em'}}>
-              Scroll to clear the dust
-            </p>
+            <p className="font-display text-hero text-white [text-shadow:0_4px_40px_rgb(0_0_0/0.5)]">{hero.title}</p>
+            <p className="mt-4 font-mono text-label text-regolith/80 uppercase">Scroll to explore</p>
             <span aria-hidden="true" className="mt-6 inline-block animate-bounce text-regolith/70 motion-reduce:animate-none">
               ↓
             </span>

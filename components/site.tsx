@@ -9,6 +9,8 @@ import {Universe} from '@/components/sections/universe';
 import {Explorer} from '@/components/sections/explorer';
 import {SpaceGuide} from '@/components/space-guide';
 import {SolarSystem} from '@/components/sections/solar-system';
+import {OurPlanet} from '@/components/sections/our-planet';
+import {CustomizePlanet} from '@/components/sections/customize-planet';
 import {useReducedMotion} from '@/hooks/use-reduced-motion';
 import {startScroll} from '@/lib/scroll';
 
@@ -36,7 +38,9 @@ export function Site() {
         <Earthrise />
         <FieldNotes />
         <SolarSystem />
+        <OurPlanet />
         <Universe />
+        <CustomizePlanet />
       </main>
       <Footer />
       <SpaceGuide />
