@@ -11,7 +11,7 @@ export function Explorer({onGuest}: {onGuest?: () => void}) {
   const [mode, setMode] = useState<'in'|'up'>('in');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(true);
   const [editingAvatar, setEditingAvatar] = useState(false);
   useEffect(() => {try {setGuest(localStorage.getItem('astraforge-guest') === 'true');} catch {}}, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -32,12 +32,12 @@ export function Explorer({onGuest}: {onGuest?: () => void}) {
     } finally {setBusy(false);}
   }
   const enterGuest = () => {setGuest(true); try {localStorage.setItem('astraforge-guest','true');} catch {} setMessage('Guest mode is ready. All exploration is open to you.'); onGuest?.(); scrollToHash('#solar-system');};
-  return <section id="explorer" aria-labelledby="explorer-title" className="relative overflow-hidden px-5 pb-6 sm:px-8">
+  return <section id="explorer" aria-label="Explorer account" className="relative overflow-hidden px-5 pb-6 sm:px-8">
     <div aria-hidden="true" className="pointer-events-none absolute -bottom-[62vw] left-1/2 size-[90vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_30%,rgba(111,182,255,0.35),rgba(111,182,255,0.05)_55%,transparent_70%)]"/>
     <div className="relative grid gap-7 pt-6">
-      <div><h2 id="explorer-title" className="font-display text-2xl text-white">Stay curious.</h2><p className="mt-3 text-body text-regolith/70">Sign in to your explorer account, or choose an avatar and explore as a guest.</p></div>
+      {!session?.user && <div><h2 id="explorer-title" className="font-display text-2xl text-white">Stay curious.</h2><p className="mt-3 text-body text-regolith/70">Sign in to your explorer account, or choose an avatar and explore as a guest.</p></div>}
       <div>
-        <SpaceAvatar/>
+        {!session?.user && <SpaceAvatar/>}
         {isPending ? <p role="status">Checking explorer session…</p> : session?.user ? <div className="space-y-4"><button type="button" aria-expanded={accountMenuOpen} onClick={()=>setAccountMenuOpen(value=>!value)} className="rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-earth"><SpaceAvatar compact name={session.user.name}/></button>{accountMenuOpen && <div className="flex gap-4 border-t border-white/10 pt-4"><button type="button" onClick={()=>setEditingAvatar(value=>!value)} className="min-h-11 font-mono text-label text-earth uppercase">Edit avatar</button><button disabled={busy} onClick={async()=>{setBusy(true);try{const result=await authClient.signOut();setMessage(result.error?.message || 'Signed out. You can keep exploring.');}catch{setMessage('Could not sign out. Please try again.');}finally{setBusy(false);}}} className="min-h-11 font-mono text-label text-earth uppercase">Sign out</button></div>}{editingAvatar && <SpaceAvatar/>}</div> : <>
           <div className="mb-6 flex gap-6 font-mono text-label uppercase">{(['in','up'] as const).map(m=><button key={m} onClick={()=>{setMode(m);setMessage('');}} aria-pressed={mode===m} className={`min-h-11 ${mode===m?'text-earth':'text-regolith/60'}`}>{m==='in'?'Sign in':'Create account'}</button>)}</div>
           {guest && <p className="mb-4 text-body text-earth">Exploring as a guest</p>}

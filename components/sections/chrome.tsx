@@ -3,6 +3,8 @@
 import {useState, type MouseEvent} from 'react';
 import {brand, nav} from '@/lib/content';
 import {scrollToHash} from '@/lib/scroll';
+import {authClient} from '@/lib/auth/client';
+import {SpaceAvatar} from '@/components/space-avatar';
 
 function go(e: MouseEvent<HTMLAnchorElement>, then?: () => void) {
   const hash = e.currentTarget.getAttribute('href');
@@ -24,6 +26,8 @@ function Crescent({className = ''}: {className?: string}) {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const {data: session} = authClient.useSession();
+  const accountName = session?.user?.name || session?.user?.email || 'Explorer';
   return (
     <header className="fixed inset-x-0 top-0 z-50 text-white">
       <div className="flex items-center justify-between px-4 pt-1 sm:px-6 sm:pt-2 md:px-[3vw]">
@@ -38,8 +42,8 @@ export function Header() {
               {item.label}
             </a>
           ))}
-          <a href="#explorer" onClick={(e) => go(e)} className="rounded-[4px] bg-white px-4 py-2.5 font-mono text-label text-void uppercase transition-colors hover:bg-earth">
-            Sign in / Guest
+          <a href="#explorer" onClick={(e) => go(e)} aria-label={session?.user ? `Open account for ${accountName}` : 'Sign in or continue as guest'} className={session?.user ? 'max-w-48 overflow-hidden rounded-lg border border-white/20 px-2 py-1 text-sm' : 'rounded-[4px] bg-white px-4 py-2.5 font-mono text-label text-void uppercase transition-colors hover:bg-earth'}>
+            {session?.user ? <SpaceAvatar compact name={accountName}/> : 'Sign in / Guest'}
           </a>
         </nav>
         <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="menu" className="-mr-3 flex min-h-11 items-center px-3 font-mono text-label uppercase md:hidden">
@@ -53,7 +57,7 @@ export function Header() {
             {item.label}
           </a>
         ))}
-        <a href="#explorer" onClick={(e) => go(e, () => setOpen(false))} className="min-h-11 font-mono text-label text-earth uppercase">Sign in / Guest →</a>
+        <a href="#explorer" onClick={(e) => go(e, () => setOpen(false))} className="min-h-11 font-mono text-label text-earth uppercase">{session?.user ? <SpaceAvatar compact name={accountName}/> : 'Sign in / Guest →'}</a>
       </div>
     </header>
   );
